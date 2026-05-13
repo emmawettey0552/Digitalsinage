@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church Digital Signage</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    background:#000;
+    color:white;
+}
+
+/* BACKGROUND VIDEO */
+video.bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* DARK OVERLAY */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:-1;
+}
+
+/* MAIN SCREEN */
+.main-screen{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:40px;
+}
+
+/* TOP BAR */
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:42px;
+    font-weight:bold;
+    color:gold;
+    text-shadow:0 0 15px rgba(255,215,0,0.8);
+}
+
+.date-time{
+    text-align:right;
+}
+
+#clock{
+    font-size:40px;
+    font-weight:bold;
+}
+
+#date{
+    font-size:20px;
+    opacity:0.9;
+}
+
+/* CENTER CONTENT */
+.content{
+    text-align:center;
+    width:100%;
+}
+
+.quote-box{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+    background:rgba(255,255,255,0.08);
+    border:2px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    animation:fadeIn 1.5s ease;
+}
+
+.quote-title{
+    color:gold;
+    font-size:28px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+#quote{
+    font-size:52px;
+    line-height:1.5;
+    font-weight:700;
+}
+
+#scripture{
+    margin-top:25px;
+    font-size:28px;
+    color:#00ffcc;
+}
+
+/* ANNOUNCEMENTS */
+.announcement-section{
+    margin-top:30px;
+    font-size:26px;
+    color:#fff;
+    animation:blink 3s infinite;
+}
+
+/* FOOTER */
+.footer{
+    width:100%;
+}
+
+.ticker{
+    width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    background:rgba(255,215,0,0.15);
+    border-top:2px solid gold;
+    border-bottom:2px solid gold;
+    padding:15px 0;
+}
+
+.ticker-text{
+    display:inline-block;
+    padding-left:100%;
+    animation:scroll 25s linear infinite;
+    font-size:28px;
+    font-weight:bold;
+    color:white;
+}
+
+/* ANIMATIONS */
+@keyframes scroll{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-100%);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.5;}
+    100%{opacity:1;}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    #quote{
+        font-size:30px;
+    }
+
+    .logo{
+        font-size:26px;
+    }
+
+    #clock{
+        font-size:24px;
+    }
+
+    .ticker-text{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND VIDEO -->
+<video autoplay muted loop class="bg-video">
+    <source src="https://cdn.coverr.co/videos/coverr-praying-hands-1560990576558?download=1080p" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="main-screen">
+
+    <!-- TOP -->
+    <div class="top-bar">
+        <div class="logo">
+            KINGDOM LIFE CHURCH
+        </div>
+
+        <div class="date-time">
+            <div id="clock"></div>
+            <div id="date"></div>
+        </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="content">
+
+        <div class="quote-box">
+
+            <div class="quote-title">
+                TODAY'S MESSAGE
+            </div>
+
+            <div id="quote">
+                Faith sees the invisible and achieves the impossible.
+            </div>
+
+            <div id="scripture">
+                Hebrews 11:1
+            </div>
+
+            <div class="announcement-section" id="announcement">
+                Prayer Conference starts Friday at 6:00 PM
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="ticker">
+            <div class="ticker-text">
+                Welcome To Kingdom Life Church • Sunday Service Starts 8:00 AM • Midweek Service Every Wednesday • Youth Conference Coming Soon • God Bless You •
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+/* LIVE CLOCK */
+function updateClock(){
+    const now = new Date();
+
+    const time = now.toLocaleTimeString();
+    const date = now.toDateString();
+
+    document.getElementById('clock').innerHTML = time;
+    document.getElementById('date').innerHTML = date;
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+/* QUOTES ROTATION */
+const slides = [
+    {
+        quote:"Faith sees the invisible and achieves the impossible.",
+        scripture:"Hebrews 11:1",
+        announcement:"Prayer Conference starts Friday at 6:00 PM"
+    },
+
+    {
+        quote:"With God all things are possible.",
+        scripture:"Matthew 19:26",
+        announcement:"Sunday Worship Experience - 8:00 AM"
+    },
+
+    {
+        quote:"The Lord is my shepherd; I shall not want.",
+        scripture:"Psalm 23:1",
+        announcement:"Choir Rehearsal every Saturday"
+    },
+
+    {
+        quote:"Your future is brighter than your past.",
+        scripture:"Jeremiah 29:11",
+        announcement:"Welcome First-Time Visitors"
+    }
+];
+
+let currentSlide = 0;
+
+function changeSlide(){
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    document.getElementById('quote').innerHTML = slides[currentSlide].quote;
+    document.getElementById('scripture').innerHTML = slides[currentSlide].scripture;
+    document.getElementById('announcement').innerHTML = slides[currentSlide].announcement;
+
+}
+
+setInterval(changeSlide,7000);
+
+/* FULLSCREEN MODE */
+document.body.addEventListener('click',()=>{
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen();
+    }
+});
+
+</script>
+
+</body>
+</html>
